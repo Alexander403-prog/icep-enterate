@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades Universitarias - Universidad Icep</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .activity-date {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-nav {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .calendar-nav:hover {
+            background: #5a6fd8;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .calendar-day.has-event {
+            background: #f0f7ff;
+            cursor: pointer;
+        }
+
+        .calendar-day.has-event:hover {
+            background: #e6f3ff;
+        }
+
+        .event-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    background-size: cover;
+    background-position: center;
+}
+        
+
+        .photo-info {
+            padding: 1rem;
+        }
+
+        .photo-info h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .upcoming-events {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .upcoming-events h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .event-list {
+            list-style: none;
+        }
+
+        .event-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .event-item strong {
+            color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu a {
+                padding: 1rem;
+                text-decoration: none;
+                color: #333;
+                border-bottom: 1px solid #eee;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                font-size: 0.9rem;
+            }
+
+            .calendar-day {
+                min-height: 60px;
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">🎓 Universidad Icep</a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-section="inicio">Inicio</a></li>
+                <li><a href="#" class="nav-link" data-section="calendario">Calendario</a></li>
+                <li><a href="#" class="nav-link" data-section="galeria">Galería</a></li>
+                </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="mobile-menu">
+                <a href="#" class="nav-link" data-section="inicio">Inicio</a>
+                <a href="#" class="nav-link" data-section="calendario">Calendario</a>
+                <a href="#" class="nav-link" data-section="galeria">Galería</a>
+                
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Sección Inicio -->
+        <section id="inicio" class="section active">
+            <h1>Bienvenidos a Actividades Universitarias</h1>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; color: #666;">
+                Descubre todas las actividades, eventos y oportunidades que nuestra universidad tiene para ofrecerte.
+            </p>
+
+            <div class="upcoming-events">
+                <h3>🗓️ Próximas Actividades</h3>
+                <ul class="event-list">
+                    <li class="event-item">
+                        <strong>Conferencia de Tecnología</strong><br>
+                        15 de Julio, 2025 - 10:00 AM<br>
+                        <em>Auditorio Principal</em>
+                    </li>
+                    <li class="event-item">
+                        <strong>Torneo de Deportes</strong><br>
+                        22 de Julio, 2025 - 8:00 AM<br>
+                        <em>Complejo Deportivo</em>
+                    </li>
+                    <li class="event-item">
+                        <strong>Festival Cultural</strong><br>
+                        28 de Julio, 2025 - 6:00 PM<br>
+                        <em>Plaza Central</em>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <h3>🎨 Actividades Culturales</h3>
+                    <p>Participa en talleres de arte, música, teatro y literatura. Desarrolla tu creatividad y conecta con otros estudiantes apasionados por la cultura.</p>
+                    <div class="activity-date">Todo el semestre</div>
+                </div>
+                <div class="activity-card">
+                    <h3>⚽ Deportes y Recreación</h3>
+                    <p>Únete a nuestros equipos deportivos o participa en actividades recreativas. Mantente activo y saludable mientras haces nuevos amigos.</p>
+                    <div class="activity-date">Inscripciones abiertas</div>
+                </div>
+                <div class="activity-card">
+                    <h3>🔬 Conferencias Académicas</h3>
+                    <p>Asiste a conferencias magistrales, seminarios y talleres especializados impartidos por expertos en diversas áreas del conocimiento.</p>
+                    <div class="activity-date">Cada mes</div>
+                </div>
+                <div class="activity-card">
+                    <h3>🤝 Voluntariado Social</h3>
+                    <p>Contribuye a tu comunidad a través de programas de voluntariado y proyectos de responsabilidad social universitaria.</p>
+                    <div class="activity-date">Proyectos continuos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Calendario -->
+        <section id="calendario" class="section">
+            <h1>Calendario de Actividades</h1>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav" onclick="previousMonth()">← Anterior</button>
+                    <h2 id="currentMonth">Julio 2025</h2>
+                    <button class="calendar-nav" onclick="nextMonth()">Siguiente →</button>
+                </div>
+                <div class="calendar-grid" id="calendar">
+                    <!-- El calendario se genera dinámicamente con JavaScript -->
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9ff; border-radius: 12px;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">📋 Detalles de Actividades</h3>
+                <div id="eventDetails">
+                    <p>Selecciona una fecha en el calendario para ver los detalles de las actividades programadas.</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Sección Galería -->
+    <section id="galeria" class="section">
+    <h1>Galería de Actividades</h1>
+    <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+        Revive los mejores momentos de nuestras actividades universitarias.
+    </p>
+    
+    <div class="gallery-grid">
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0032.jpg'); background-position: center;">
+                <!-- Imagen de HUAWEI Pura70 -->
+            </div>
+            <div class="photo-info">
+                 <h4>Evento Estudiantil </h4>
+                <p>se llevo acabo el evento del dia del estudiante.</p>
+                <small>Junio 2025</small>
+               
+            </div>
+        </div>
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0033.jpg'); background-size: cover; background-position: center;">
+                <!-- Imagen de Televisa -->
+            </div>
+            <div class="photo-info">
+                <h4>Visita a televisa LZC</h4>
+                <p>El grupo de sistemas fue a la sucursal de televisa en lazaro cardenas.</p>
+                <small>Mayo 2025</small>
+            </div>
+        </div>
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0034.jpg'); background-size: cover; background-position: center;">
+                <!-- Segunda imagen de HUAWEI Pura70 -->
+            </div>
+            <div class="photo-info">
+                <h4>Conferencia de Fotografía</h4>
+                <p>Taller sobre técnicas fotográficas con equipos profesionales.</p>
+                <small>Abril 2025</small>
+            </div>
+        </div>
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0036.jpg'); background-size: cover; background-position: center;">
+                <!-- Imagen de RIA RUEAU -->
+            </div>
+            <div class="photo-info">
+                <h4>Exposición Histórica</h4>
+                <p>Muestra cultural sobre la historia local y su influencia en nuestra comunidad.</p>
+                <small>Marzo 2025</small>
+            </div>
+        </div>
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0038.jpg'); background-size: cover; background-position: center;">
+             
+            </div>
+            <div class="photo-info">
+                <h4>Practica de redes</h4>
+                <p>El dia de hoy los alumnos del grupo de sistemas participo en una practica en la clase de redes en la que consto fabricar un cable etherneth.</p>
+                <small>Julio 2024</small>
+            </div>
+        </div>
+        <div class="photo-card">
+            <div class="photo-placeholder" style="background-image: url('imagenes/IMG-20250629-WA0037.jpg'); background-size: cover; background-position: center;">
+             
+            </div>
+            <div class="photo-info">
+                <h4>Feria de Proyectos</h4>
+                <p>Exposición de proyectos de investigación y desarrollo tecnológico realizados por estudiantes de todas las carreras.</p>
+                <small>Julio 2024</small>
+            </div>
+        </div>
+    </div>
+</section>
+        </section>
+
+       
+    <script>
+        // Navegación entre secciones
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remover clase active de todos los links y secciones
+                navLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                // Agregar clase active al link clickeado
+                link.classList.add('active');
+                
+                // Mostrar la sección correspondiente
+                const sectionId = link.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Cerrar menú móvil si está abierto
+                document.querySelector('.mobile-menu').classList.remove('active');
+            });
+        });
+
+        // Menú hamburguesa
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        });
+
+        // Calendario
+        let currentDate = new Date();
+        const monthNames = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        const events = {
+            '2025-07-15': [
+                { title: 'Conferencia de Tecnología', time: '10:00 AM', location: 'Auditorio Principal' }
+            ],
+            '2025-07-22': [
+                { title: 'Torneo de Deportes', time: '8:00 AM', location: 'Complejo Deportivo' }
+            ],
+            '2025-07-28': [
+                { title: 'Festival Cultural', time: '6:00 PM', location: 'Plaza Central' }
+            ],
+            '2025-08-05': [
+                { title: 'Taller de Emprendimiento', time: '2:00 PM', location: 'Sala de Conferencias' }
+            ],
+            '2025-08-12': [
+                { title: 'Feria de Ciencias', time: '9:00 AM', location: 'Pabellón de Exposiciones' }
+            ],
+            '2025-08-20': [
+                { title: 'Concierto de la Orquesta Universitaria', time: '7:00 PM', location: 'Teatro Principal' }
+            ]
+        };
+
+        function generateCalendar(year, month) {
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+
+            let calendarHTML = '';
+            
+            // Días de la semana
+            const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            dayNames.forEach(day => {
+                calendarHTML += `<div class="calendar-day" style="background: #667eea; color: white; font-weight: bold;">${day}</div>`;
+            });
+
+            // Espacios vacíos para los días del mes anterior
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                calendarHTML += '<div class="calendar-day"></div>';
+            }
+
+            // Días del mes actual
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasEvent = events[dateString];
+                const eventClass = hasEvent ? 'has-event' : '';
+                const eventDot = hasEvent ? '<div class="event-dot"></div>' : '';
+                
+                calendarHTML += `
+                    <div class="calendar-day ${eventClass}" onclick="showEventDetails('${dateString}')">
+                        ${day}
+                        ${eventDot}
+                    </div>
+                `;
+            }
+
+            document.getElementById('calendar').innerHTML = calendarHTML;
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+        }
+
+        function showEventDetails(dateString) {
+            const eventList = events[dateString];
+            const eventDetailsDiv = document.getElementById('eventDetails');
+            
+            if (eventList) {
+                let detailsHTML = `<h4 style="color: #667eea; margin-bottom: 1rem;">Actividades del ${dateString}:</h4>`;
+                eventList.forEach(event => {
+                    detailsHTML += `
+                        <div style="background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #667eea;">
+                            <strong>${event.title}</strong><br>
+                            <span style="color: #666;">🕐 ${event.time}</span><br>
+                            <span style="color: #666;">📍 ${event.location}</span>
+                        </div>
+                    `;
+                });
+                eventDetailsDiv.innerHTML = detailsHTML;
+            } else {
+                eventDetailsDiv.innerHTML = '<p>No hay actividades programadas para esta fecha.</p>';
+            }
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar(currentDate.getFullYear(), currentDate.getMonth());
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar(currentDate.getFullYear(), currentDate.getMonth());
+        }
+
+        // Inicializar calendario
+        generateCalendar(currentDate.getFullYear(), currentDate.getMonth());
+
+        // Efectos de scroll para header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Animaciones para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animaciones
+        document.querySelectorAll('.activity-card, .photo-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
